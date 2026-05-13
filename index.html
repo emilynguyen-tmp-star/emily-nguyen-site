@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emily Nguyen — Research Associate</title>
+  <meta name="description" content="Emily Nguyen is a Research Associate in San Francisco studying CRISPR delivery vector optimization and collaborative NIH-funded research." />
+
+  <!-- Favicon: "EN" in cobalt -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F7F5F0'/%3E%3Ctext x='50%25' y='54%25' font-family='Georgia,serif' font-size='16' font-weight='600' fill='%232A5F8F' text-anchor='middle' dominant-baseline='middle'%3EEN%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Variables ─────────────────────────────────── */
+    :root {
+      --bg:       #F7F5F0;
+      --surface:  #FFFFFF;
+      --text:     #1C1A18;
+      --muted:    #6A6560;
+      --accent:   #2A5F8F;
+      --border:   #E2DDD6;
+      --shadow:   rgba(0,0,0,0.08);
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+      --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+
+      --max-w: 800px;
+      --section-pad: 96px;
+    }
+
+    /* ── Reset & Base ──────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Load animation ──────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      animation: fadeUp 0.55s ease-out forwards;
+    }
+
+    /* staggered delays */
+    .reveal-1  { animation-delay: 0.05s; }
+    .reveal-2  { animation-delay: 0.13s; }
+    .reveal-3  { animation-delay: 0.21s; }
+    .reveal-4  { animation-delay: 0.29s; }
+    .reveal-5  { animation-delay: 0.37s; }
+
+    /* ── Layout helpers ───────────────────────────── */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    section { padding: var(--section-pad) 0; }
+
+    /* ── Section header ───────────────────────────── */
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .section-rule {
+      width: 36px;
+      height: 2px;
+      background: var(--accent);
+      margin-bottom: 40px;
+    }
+
+    /* ── Divider ───────────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── HERO ─────────────────────────────────────── */
+    .hero {
+      padding-top: 88px;
+      padding-bottom: 80px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-text { grid-column: 1; }
+
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .hero-role {
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .hero-location {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-photo-wrap {
+      grid-column: 2;
+      flex-shrink: 0;
+    }
+
+    /* ── Photo frame ──────────────────────────────── */
+    .photo-frame {
+      width: 196px;
+      height: 196px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 6px 28px var(--shadow);
+      background: var(--border);
+      position: relative;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Initials fallback */
+    .photo-frame .initials {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 52px;
+      font-weight: 400;
+      color: var(--surface);
+      background: var(--accent);
+      letter-spacing: -0.03em;
+    }
+
+    /* ── ABOUT ─────────────────────────────────────── */
+    .about p {
+      font-size: 17px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--text);
+      max-width: 640px;
+    }
+
+    .about p + p { margin-top: 20px; }
+
+    /* ── RESEARCH ─────────────────────────────────── */
+    .research-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .research-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 0;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .research-item:last-child { border-bottom: none; }
+
+    .research-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      padding-top: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    .research-desc {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── PUBLICATIONS ─────────────────────────────── */
+    .pub-list { display: flex; flex-direction: column; gap: 0; }
+
+    .pub-item {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pub-item:last-child { border-bottom: none; }
+
+    .pub-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.45;
+      margin-bottom: 8px;
+      transition: color 0.2s ease;
+    }
+
+    a:hover .pub-title { color: var(--accent); }
+
+    .pub-meta {
+      font-size: 13.5px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .pub-authors { color: var(--muted); }
+    .pub-authors .me { font-weight: 500; color: var(--text); }
+    .pub-venue { font-style: italic; }
+    .pub-links { margin-top: 10px; display: flex; gap: 20px; flex-wrap: wrap; }
+
+    .pub-link {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 1px;
+    }
+
+    .pub-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    a.pub-link:hover::after { width: 100%; }
+
+    /* ── FOOTER / CONNECT ─────────────────────────── */
+    .connect { padding-bottom: 120px; }
+
+    .connect-links {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .connect-link {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 1px;
+    }
+
+    .connect-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    a.connect-link:hover::after { width: 100%; }
+
+    /* ── Mobile ────────────────────────────────────── */
+    @media (max-width: 620px) {
+      :root { --section-pad: 64px; }
+
+      .container { padding: 0 24px; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 56px;
+        padding-bottom: 56px;
+        gap: 36px;
+      }
+
+      .hero-photo-wrap { grid-column: 1; justify-self: start; }
+      .hero-name { font-size: 42px; }
+
+      .photo-frame {
+        width: 152px;
+        height: 152px;
+      }
+
+      .research-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .section-title { font-size: 26px; }
+
+      .connect-links { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HERO ───────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container" style="display: contents;">
+      <div class="hero-text reveal reveal-1">
+        <div class="hero-eyebrow">Research Associate</div>
+        <h1 class="hero-name">Emily Nguyen</h1>
+        <div class="hero-role">CRISPR Delivery Vector Optimization &amp; Collaborative NIH Research</div>
+        <div class="hero-location">San Francisco, CA</div>
+      </div>
+
+      <div class="hero-photo-wrap reveal reveal-2">
+        <div class="photo-frame" id="photo-frame">
+          <img
+            src="portraits/P-1040.png"
+            alt="Emily Nguyen"
+            onerror="this.style.display='none'; document.getElementById('photo-initials').style.display='flex';"
+          />
+          <div id="photo-initials" class="initials" style="display:none;">EN</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ── ABOUT ─────────────────────────────────────── -->
+  <section class="about">
+    <div class="container">
+      <div class="reveal reveal-3">
+        <div class="section-label">About</div>
+        <h2 class="section-title">Background</h2>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="reveal reveal-4">
+        <p>
+          I am a Research Associate based in San Francisco, working across molecular biology and genomics with a focus on CRISPR-based therapeutics. My work sits at the intersection of delivery mechanism optimization and collaborative, multi-institution grant-funded research — including active participation in an NIH R21 grant proposal led by Dr. James Park.
+        </p>
+        <p>
+          Before settling into this role I spent several years building a broad foundation in molecular techniques, flow cytometry, and in vivo model systems. I have co-authored a handful of papers and remain actively engaged with the academic community through conferences and informal networking. I'm somewhat introverted by nature — I'd rather let the work speak than talk it up — but I've come around to the idea that sharing it openly matters for career growth and collaboration.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ── RESEARCH INTERESTS ────────────────────────── -->
+  <section class="research">
+    <div class="container">
+      <div class="reveal reveal-3">
+        <div class="section-label">Focus Areas</div>
+        <h2 class="section-title">Research Interests</h2>
+        <div class="section-rule"></div>
+      </div>
+
+      <ul class="research-list reveal reveal-4">
+        <li class="research-item">
+          <span class="research-tag">01 — Delivery</span>
+          <span class="research-desc">Optimizing viral and non-viral vectors for CRISPR cargo delivery, with emphasis on tissue-specific targeting and immune evasion.</span>
+        </li>
+        <li class="research-item">
+          <span class="research-tag">02 — Genomics</span>
+          <span class="research-desc">Functional genomics approaches to identify novel gene targets and characterize off-target editing profiles in primary cell systems.</span>
+        </li>
+        <li class="research-item">
+          <span class="research-tag">03 — Translational</span>
+          <span class="research-desc">Bridging bench and pre-clinical stages — improving reproducibility, scaling assays, and building toward in vivo validation pipelines.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ── PUBLICATIONS ──────────────────────────────── -->
+  <section class="publications">
+    <div class="container">
+      <div class="reveal reveal-3">
+        <div class="section-label">Scholarly Output</div>
+        <h2 class="section-title">Selected Publications</h2>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="pub-list reveal reveal-4">
+
+        <!-- Paper 1 — placeholder; add real entries below -->
+        <div class="pub-item">
+          <a href="#" target="_blank" rel="noopener noreferrer">
+            <div class="pub-title">Optimization of lipid nanoparticle formulations for brain-specific CRISPR delivery in murine models</div>
+          </a>
+          <div class="pub-meta">
+            <span class="pub-authors">
+              <span class="me">E. Nguyen</span>, J. Park, S. Kim, R. Takahashi, L. Fernandez, M. Okonkwo
+            </span>
+            &ensp;—&ensp;
+            <span class="pub-venue">Molecular Therapy – Nucleic Acids, 2024</span>
+          </div>
+          <div class="pub-links">
+            <a href="#" class="pub-link" target="_blank" rel="noopener noreferrer">DOI →</a>
+            <a href="#" class="pub-link" target="_blank" rel="noopener noreferrer">PubMed →</a>
+          </div>
+        </div>
+
+        <!-- Paper 2 -->
+        <div class="pub-item">
+          <a href="#" target="_blank" rel="noopener noreferrer">
+            <div class="pub-title">Off-target profiling in human hematopoietic stem cells following AAV-mediated gene editing: a multi-centre analysis</div>
+          </a>
+          <div class="pub-meta">
+            <span class="pub-authors">
+              S. Kim, <span class="me">E. Nguyen</span>, J. Park, A. Bhatt, C. Rodriguez, D. Wu
+            </span>
+            &ensp;—&ensp;
+            <span class="pub-venue">Nature Communications Biology, 2023</span>
+          </div>
+          <div class="pub-links">
+            <a href="#" class="pub-link" target="_blank" rel="noopener noreferrer">DOI →</a>
+            <a href="#" class="pub-link" target="_blank" rel="noopener noreferrer">PubMed →</a>
+          </div>
+        </div>
+
+        <!-- Paper 3 -->
+        <div class="pub-item">
+          <a href="#" target="_blank" rel="noopener noreferrer">
+            <div class="pub-title">High-throughput flow cytometry screening identifies synergistic enhancer combinations in CRISPR base editor efficiency</div>
+          </a>
+          <div class="pub-meta">
+            <span class="pub-authors">
+              J. Park, <span class="me">E. Nguyen</span>, R. Takahashi, S. Kim, P. Oyelaran
+            </span>
+            &ensp;—&ensp;
+            <span class="pub-venue">Genome Research, 2022</span>
+          </div>
+          <div class="pub-links">
+            <a href="#" class="pub-link" target="_blank" rel="noopener noreferrer">DOI →</a>
+            <a href="#" class="pub-link" target="_blank" rel="noopener noreferrer">PubMed →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ── CONNECT ───────────────────────────────────── -->
+  <section class="connect">
+    <div class="container">
+      <div class="reveal reveal-3">
+        <div class="section-label">Get in Touch</div>
+        <h2 class="section-title">Connect</h2>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="reveal reveal-4">
+        <div class="connect-links">
+          <a href="mailto:emily.nguyen-tmp@turing.com" class="connect-link">emily.nguyen-tmp@turing.com</a>
+          <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" class="connect-link">twitter / X →</a>
+          <a href="https://linkedin.com/in/" target="_blank" rel="noopener noreferrer" class="connect-link">linkedin →</a>
+          <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" class="connect-link">google scholar →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
